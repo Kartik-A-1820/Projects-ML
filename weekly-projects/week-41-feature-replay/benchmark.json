@@ -1,0 +1,29 @@
+{
+  "seed": 41,
+  "observations": 20000,
+  "versions": 36026,
+  "python_sqlite": "3.53.1",
+  "oracle_matches": 20000,
+  "changed_selections": 18296,
+  "safe_unavailable": 0,
+  "naive_unavailable": 18296,
+  "safe_seconds": 0.13386017600009836,
+  "naive_seconds": 0.10588828599998124,
+  "holdout_cutoff": 285,
+  "safe": {
+    "train": 14000,
+    "holdout": 6000,
+    "accuracy": 0.6946666666666667,
+    "log_loss": 0.5720992800003581,
+    "majority_accuracy": 0.6948333333333333,
+    "prior_log_loss": 0.6151909629180753
+  },
+  "retrospective_invalid": {
+    "train": 14000,
+    "holdout": 6000,
+    "accuracy": 0.9691666666666666,
+    "log_loss": 0.1204112029264659,
+    "majority_accuracy": 0.6948333333333333,
+    "prior_log_loss": 0.6151909629180753
+  }
+}
