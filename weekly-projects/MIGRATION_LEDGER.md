@@ -57,3 +57,12 @@ Legend: `Source` = Recovered or Rebuilt/New. `Verified` means local syntax/tests
 
 GitHub presence does not confirm Drive/Library persistence or model-quality
 validation. Preserve week identities until the missing originals are reconciled.
+
+
+## Verified Week 41 release — 8 December 2026
+
+- **FeatureReplay** ([source](week-41-feature-replay/)), replacing the overlapping StreamGuard proposal.
+- Tests: 8 passed, including from the packaged ZIP. Synthetic replay matched the independent oracle on all 20,000 observations; unavailable selections were 0 for the guarded join versus 18,296 for the intentionally invalid event-time-only baseline.
+- GitHub: [source commit](https://github.com/Kartik-A-1820/Projects-ML/commit/d8f0a993af998d0c61208d99e26d711b9279ac00), all 11 files compared against the working copy after publishing to main.
+- Google Drive and ChatGPT Library: ZIP, README and architecture verified by folder readback and matching sizes. Local ZIP SHA-256: `bcb0c2c6f1e9ec5cf5760f5a1c26ff8c12ed78042f487ad8b4f30c86fb062461`.
+- Week 41 is complete. A future run may start at Week 42, subject to checking for any later completed work. Historical migration gaps remain separate.
