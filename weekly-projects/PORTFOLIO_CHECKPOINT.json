@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "last_completed_week": 41,
+  "current_week": 42,
+  "release_history": {
+    "41": {
+      "project_name": "FeatureReplay",
+      "project_slug": "feature-replay",
+      "status": "delivered",
+      "completed_at_utc": "2026-12-08T15:38:37Z",
+      "stages": {
+        "research": "complete",
+        "development": "complete",
+        "verification": "complete",
+        "delivery": "complete"
+      },
+      "verification": {
+        "tests_passed": 8,
+        "packaged_zip_tests_passed": true,
+        "synthetic_observations": 20000,
+        "oracle_exact_matches": 20000,
+        "zip_sha256": "bcb0c2c6f1e9ec5cf5760f5a1c26ff8c12ed78042f487ad8b4f30c86fb062461"
+      },
+      "publishing": {
+        "github": {
+          "status": "verified",
+          "path": "weekly-projects/week-41-feature-replay",
+          "source_commit": "d8f0a993af998d0c61208d99e26d711b9279ac00",
+          "ledger_commit": "919b15943580d22a49b571b0110be949b6c1dc88"
+        },
+        "drive": {
+          "status": "verified"
+        },
+        "library": {
+          "status": "verified"
+        }
+      },
+      "blockers": []
+    }
+  },
+  "current": {
+    "week": 42,
+    "project_name": null,
+    "project_slug": null,
+    "status": "pending",
+    "stages": {
+      "research": "pending",
+      "development": "pending",
+      "verification": "pending",
+      "delivery": "pending"
+    },
+    "research": null,
+    "implementation": null,
+    "verification": null,
+    "artifacts": null,
+    "publishing": {
+      "github": {
+        "status": "pending"
+      },
+      "drive": {
+        "status": "pending"
+      },
+      "library": {
+        "status": "pending"
+      }
+    },
+    "blockers": []
+  }
+}
