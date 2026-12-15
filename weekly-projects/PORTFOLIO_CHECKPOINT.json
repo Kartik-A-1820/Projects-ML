@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_completed_week": 41,
-  "current_week": 42,
+  "last_completed_week": 42,
+  "current_week": 43,
   "release_history": {
     "41": {
       "project_name": "FeatureReplay",
@@ -36,53 +36,59 @@
         }
       },
       "blockers": []
+    },
+    "42": {
+      "project_name": "SplitGuard",
+      "project_slug": "splitguard-dataset-leakage",
+      "status": "delivered",
+      "completed_at_utc": "2026-12-15T15:41:13.833606+00:00",
+      "stages": {
+        "research": "complete",
+        "development": "complete",
+        "verification": "complete",
+        "delivery": "complete"
+      },
+      "verification": {
+        "tests_passed": 4,
+        "archive_files": 15,
+        "synthetic_hashes": 10000,
+        "injected_pairs_detected": 100,
+        "invoice_fixture_known_rescans_detected": 0,
+        "invoice_fixture_known_rescans_total": 1,
+        "invoice_fixture_false_cross_invoice_component_pairs": 7,
+        "zip_sha256": "12dcfe56cb10037cf0e1554b1d8556a1c2e3c51e7c19062603f5ec589e25f6a9"
+      },
+      "publishing": {
+        "github": {
+          "status": "verified",
+          "path": "weekly-projects/week-42-splitguard-dataset-leakage",
+          "source_commit": "5c2e11b4f74d078251854231024d72008185917d",
+          "ledger_commit": "497b7c3b6f80a3eb05b81a99e761bc8f57cdac44"
+        },
+        "drive": {
+          "status": "verified",
+          "method": "filename and size readback"
+        },
+        "library": {
+          "status": "verified",
+          "method": "folder readback and source ZIP checksum"
+        }
+      },
+      "blockers": []
     }
   },
   "current": {
-    "week": 42,
-    "project_name": "SplitGuard",
-    "project_slug": "splitguard-dataset-leakage",
-    "status": "in_progress",
+    "week": 43,
+    "project_name": null,
+    "project_slug": null,
+    "status": "pending",
     "stages": {
-      "research": "complete",
+      "research": "pending",
       "development": "pending",
       "verification": "pending",
       "delivery": "pending"
     },
-    "research": {
-      "date": "2026-12-13",
-      "experience": "3 years 9 months",
-      "problem": "Prevent near-duplicate image leakage across ML dataset splits before training.",
-      "citations": [
-        {
-          "url": "https://ieeexplore.ieee.org/abstract/document/11623865",
-          "date": "2026-07-30",
-          "finding": "Automotive image benchmark audit uses perceptual hashes and deep features to identify cross-split redundancy."
-        },
-        {
-          "url": "https://jidmis.org/index.php/jidmis/article/view/4835",
-          "date": "2026-10-03",
-          "finding": "Near-duplicate component group splits expose inflated lithology classification metrics."
-        }
-      ],
-      "novelty": "Distinct from FeatureReplay temporal availability joins, DriftWatch/StreamGuard post-deployment drift, AutoLabel label generation, DataSynth generation, VisionSearch/CLIP retrieval, EdgeVision inference, EvalForge output evaluation and EraseProof deletion. Historical identity gaps remain separate; comparison based on recorded titles and descriptions, not exhaustive source review.",
-      "scope": "CPU-first image dataset audit: SHA256 exact duplicates, perceptual dHash, Hamming-radius candidate index with pigeonhole partitioning and exact verification, union-find connected components, deterministic group split with class balance heuristic, label conflict quarantine, immutable manifest and release gate. CLI, JSON report, optional lightweight classifier leakage demonstration. Python Pillow and NumPy; no paid API or GPU required.",
-      "acceptance": [
-        "Independent brute-force Hamming oracle matches indexed pairs on seeded fixtures including boundary cases.",
-        "Zero detected cross-split edges after group assignment; quarantine conflicting labels and report transitive chains.",
-        "Deterministic manifests and split assignments; reject malformed inputs and duplicate IDs.",
-        "Benchmark 10000 synthetic hashes with injected known duplicates; report precision/recall against known pairs separately from hash oracle, candidate count, runtime and memory; no fabricated real-data metrics.",
-        "Evaluate image transforms on generated fixtures; disclose perceptual hash false negatives and false positives; optional real public dataset evaluation separately.",
-        "Complete runnable source, tests, README, architecture with production scaling, config, sample data, dependencies, verified ZIP and all destination readbacks."
-      ],
-      "audit": {
-        "inventory_date": "2026-10-27",
-        "ledger_week41_verified": true,
-        "comparison_base": "919b15943580d22a49b571b0110be949b6c1dc88",
-        "comparison_result": "main ahead by one commit adding checkpoint only; no later project changes observed"
-      },
-      "hardware": "Ryzen 7 4800, 16GB RAM, GTX1650Ti 4GB; CPU default; target under 2GB peak RAM for synthetic benchmark, measure rather than assume."
-    },
+    "research": null,
     "implementation": null,
     "verification": null,
     "artifacts": null,
