@@ -66,3 +66,8 @@ validation. Preserve week identities until the missing originals are reconciled.
 - GitHub: [source commit](https://github.com/Kartik-A-1820/Projects-ML/commit/d8f0a993af998d0c61208d99e26d711b9279ac00), all 11 files compared against the working copy after publishing to main.
 - Google Drive and ChatGPT Library: ZIP, README and architecture verified by folder readback and matching sizes. Local ZIP SHA-256: `bcb0c2c6f1e9ec5cf5760f5a1c26ff8c12ed78042f487ad8b4f30c86fb062461`.
 - Week 41 is complete. A future run may start at Week 42, subject to checking for any later completed work. Historical migration gaps remain separate.
+
+## Verified Week 42 release — 15 December 2026
+- **SplitGuard** ([source](week-42-splitguard-dataset-leakage/)); 4 tests passed from the extracted ZIP and all 15 GitHub files matched the archive bytes after publishing ([source commit](https://github.com/Kartik-A-1820/Projects-ML/commit/5c2e11b4f74d078251854231024d72008185917d)).
+- Library ZIP SHA-256: `12dcfe56cb10037cf0e1554b1d8556a1c2e3c51e7c19062603f5ec589e25f6a9`. Google Drive and Library listings contained the ZIP, README and architecture; Drive byte parity was not measured.
+- On 10,000 synthetic hashes, found all 100 injected pairs. On five synthetic invoice images, dHash missed the known rescan and produced seven false cross-invoice component co-memberships; do not use it alone as an invoice identity classifier.
