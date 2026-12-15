@@ -1,0 +1,9 @@
+{
+  "hashes": 10000,
+  "seconds": 0.3961025669999998,
+  "peak_traced_bytes": 6222524,
+  "candidates": 36833,
+  "edges": 100,
+  "precision": 1.0,
+  "recall": 1.0
+}

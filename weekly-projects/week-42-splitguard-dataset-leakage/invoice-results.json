@@ -1,0 +1,52 @@
+{
+  "oracle_equal": true,
+  "known_rescan_recall": 0,
+  "false_groupings": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "a",
+      "c"
+    ],
+    [
+      "b",
+      "a2"
+    ],
+    [
+      "b",
+      "c"
+    ],
+    [
+      "b",
+      "rescan"
+    ],
+    [
+      "a2",
+      "c"
+    ],
+    [
+      "c",
+      "rescan"
+    ]
+  ],
+  "groups": {
+    "a": "a",
+    "a2": "a",
+    "b": "a",
+    "c": "a",
+    "rescan": "a"
+  },
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "parent_integrity": true
+}

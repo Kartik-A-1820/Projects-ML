@@ -1,0 +1,18 @@
+{
+  "candidate_count": 0,
+  "manifest_sha256": "aef472537f587d8da0e3b9d73e42e901a743b09733a6a7ecb8d9e78556298f16",
+  "near_edges": 0,
+  "quarantined": 0,
+  "radius": 4,
+  "rows": [
+    {
+      "dhash": "0000000000000000",
+      "group": "example",
+      "id": "example",
+      "label": "class-a",
+      "path": "example.png",
+      "sha256": "c00cf2cc0bdba6ec502e7330a2c4b54e792d4d0135adf2e965d4573b57ddf234",
+      "split": "train"
+    }
+  ]
+}
