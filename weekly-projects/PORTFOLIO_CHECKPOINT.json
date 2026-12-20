@@ -79,16 +79,51 @@
   },
   "current": {
     "week": 43,
-    "project_name": null,
-    "project_slug": null,
-    "status": "pending",
+    "project_name": "DeadlineBench",
+    "project_slug": "deadlinebench-inference-scheduler",
+    "status": "in_progress",
     "stages": {
-      "research": "pending",
+      "research": "complete",
       "development": "pending",
       "verification": "pending",
       "delivery": "pending"
     },
-    "research": null,
+    "research": {
+      "date": "2026-12-20",
+      "experience_months": 45,
+      "scope": "CPU-only deterministic discrete-event simulator of single-engine LLM inference scheduling under bursty multi-tenant traffic. Compare FCFS, EDF and slack-aware admission with bounded fairness; model chunked prefill, decode steps, finite KV token capacity, cancellation and overload. No model routing, model execution or GPU performance claims.",
+      "citations": [
+        {
+          "url": "https://arxiv.org/abs/2610.14255",
+          "date": "2026-10-09",
+          "finding": "BLIS demonstrates CPU-only inference simulation for planning; motivates simulator approach, not claimed fidelity."
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.07883",
+          "date": "2026-09-07",
+          "finding": "Adaptive prefill chunking targets decode deadlines."
+        },
+        {
+          "url": "https://proceedings.mlr.press/v306/li26n.html",
+          "date": "2026",
+          "finding": "Tail-aware scheduling addresses variability and prediction fragility."
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/design/arch_overview/",
+          "accessed": "2026-12-20",
+          "finding": "Token-budget scheduling and KV preemption provide production integration context."
+        }
+      ],
+      "novelty": "Week20 ModelRouter selects models/endpoints; Week22 LLMCache focuses reuse; Week33 StreamVoice focuses streaming audio; Week37 ContractTrace agent transactions; Week29 DriftWatch and discarded StreamGuard focus drift/promotion; Week41 FeatureReplay temporal features; Week42 SplitGuard dataset integrity. This project focuses single-engine scheduling and admission, not these scopes. Historical missing projects and weeks 38–40 not fully documented; novelty limited to available inventory and ledger. Compared Week42 ledger commit to main: only checkpoint changed.",
+      "acceptance": [
+        "Python 3.11+ standard library, CPU only, target Ryzen 7 4800/16GB, no paid API; peak RSS target <2GB.",
+        "Deterministic seeded workloads, >=10000 requests, identical trace across policies; include burst, mixed lengths, overload and prediction error.",
+        "Independent small hand-calculated scheduling oracle; assert token/KV capacity, no execution before arrival, no double completion, cancellation releases capacity, terminal accounting.",
+        "Report TTFT and inter-token p50/p95/p99, end-to-end latency, SLO-goodput over all offered requests, rejection and per-tenant outcomes; no hiding rejected requests.",
+        "Measure wall runtime and peak RSS, compare FCFS/EDF/slack policies without requiring artificial wins; distinguish simulated latency from measured runtime.",
+        "Runnable CLI, config, sample trace, tests, benchmark, README, architecture ADRs and production scaling, resume bullet, ZIP and verified destinations."
+      ]
+    },
     "implementation": null,
     "verification": null,
     "artifacts": null,
