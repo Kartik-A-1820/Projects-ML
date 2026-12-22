@@ -84,8 +84,8 @@
     "status": "in_progress",
     "stages": {
       "research": "complete",
-      "development": "pending",
-      "verification": "pending",
+      "development": "partial",
+      "verification": "partial",
       "delivery": "pending"
     },
     "research": {
@@ -125,19 +125,36 @@
       ]
     },
     "implementation": null,
-    "verification": null,
+    "verification": {
+      "date": "2026-12-22",
+      "tests_passed": 4,
+      "archive_files": 8,
+      "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+      "requests_per_policy": 10000,
+      "goodput": {
+        "fcfs": 0.15,
+        "edf": 0.0634,
+        "slack": 0.0465
+      },
+      "peak_rss_kib": 100360
+    },
     "artifacts": null,
     "publishing": {
       "github": {
         "status": "pending"
       },
       "drive": {
-        "status": "pending"
+        "status": "pending",
+        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW"
       },
       "library": {
-        "status": "pending"
+        "status": "verified_listing",
+        "path": "/AI-ML-Weekly-Projects/Week-43-DeadlineBench"
       }
     },
-    "blockers": []
+    "blockers": [
+      "Drive upload INVALID_ARGUMENT: file_uri must be a connector file reference object returned by a fetch/upload action.",
+      "ITL, prediction error and fairness acceptance criteria outstanding; GitHub source publication pending."
+    ]
   }
 }
