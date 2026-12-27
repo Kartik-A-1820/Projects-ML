@@ -144,8 +144,24 @@
         "status": "pending"
       },
       "drive": {
-        "status": "pending",
-        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW"
+        "status": "verified_restored_build",
+        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+        "verified_at_utc": "2026-12-27T03:38:00Z",
+        "method": "Drive SHA-256 metadata matched original Library ZIP and both extracted Markdown docs; source archive CRC passed",
+        "zip_id": "1Hk94Et_bU1_7g40mNmmDNedkMjwH0oCf",
+        "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+        "zip_size_bytes": 4778,
+        "documents": {
+          "README.md": {
+            "id": "1B6au3GaIkaBpMiXWqamgTrai1GdV6jpU",
+            "sha256": "6a67224cd012d34e7f418b2bd5376d58063c76bab2f8b822912766ac12e9178b"
+          },
+          "architecture.md": {
+            "id": "1_2M4BWc_5FJ-j1GS-NuC-eqVS7ewGvVM",
+            "sha256": "4cc5a86e3df5eb516998ebe6d6e7fdba4071ad218904b3207725b51d7ff6dd73"
+          }
+        },
+        "scope": "Original partial Week 43 build only; reverify any revised release. Engineering and GitHub delivery remain pending."
       },
       "library": {
         "status": "verified_listing",
@@ -153,8 +169,8 @@
       }
     },
     "blockers": [
-      "Drive upload INVALID_ARGUMENT: file_uri must be a connector file reference object returned by a fetch/upload action.",
-      "ITL, prediction error and fairness acceptance criteria outstanding; GitHub source publication pending."
+      "ITL, prediction error and fairness acceptance criteria outstanding; GitHub source publication pending.",
+      "Final release must verify ZIP, README and architecture readback in Drive/Library and full source parity on GitHub; do not create an empty folder or re-upload unchanged restored build."
     ]
   }
 }
