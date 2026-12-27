@@ -84,7 +84,7 @@
     "status": "in_progress",
     "stages": {
       "research": "complete",
-      "development": "partial",
+      "development": "complete",
       "verification": "partial",
       "delivery": "pending"
     },
@@ -124,7 +124,16 @@
         "Runnable CLI, config, sample trace, tests, benchmark, README, architecture ADRs and production scaling, resume bullet, ZIP and verified destinations."
       ]
     },
-    "implementation": null,
+    "implementation": {
+      "status": "corrected_candidate",
+      "date": "2026-12-27",
+      "candidate_library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+      "filename": "Week-43-DeadlineBench-Revised.zip",
+      "bytes": 14562,
+      "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+      "source_files": 12,
+      "summary": "Public Offer separates estimate and max output from private completion length; conservative reservation from public max; age-aware admission/service; ITL and tenant outcomes; paired prediction error and fairness probe. Original historical artifact remains unchanged."
+    },
     "verification": {
       "date": "2026-12-22",
       "tests_passed": 4,
@@ -143,6 +152,58 @@
         "admission": "FCFS/EDF/slack accept prompt 8, actual output 2 and reject same offer with actual output 9 at capacity 12, despite unknown future output.",
         "slack": "Two simultaneous offers prompt 8, deadline 30, fixed request 2 actual length 6, vary request 1 actual length 2 vs 9, capacity 100/budget 1/chunk 1. First-token order switches: (21,14) vs (14,21).",
         "required": "Separate public offer estimate/bound from latent completion length. Admit, reserve and rank using public information only; define runtime KV growth/preemption and invariant. Run paired traces and report ITL/prediction-error/tenant outcomes."
+      },
+      "corrected_candidate": {
+        "date": "2026-12-27",
+        "fresh_zip_tests_passed": 10,
+        "crc_and_manifest": "passed",
+        "fresh_extracted_benchmark_replay": "exact excluding runtime/RSS",
+        "sample_cli": "passed",
+        "offered_per_policy_per_scenario": 10000,
+        "scenarios": [
+          {
+            "mae_tokens": 0,
+            "slo_pass": [
+              936,
+              807,
+              689
+            ]
+          },
+          {
+            "mae_tokens": 3.029,
+            "slo_pass": [
+              936,
+              807,
+              668
+            ]
+          },
+          {
+            "mae_tokens": 5.564,
+            "slo_pass": [
+              936,
+              807,
+              669
+            ]
+          }
+        ],
+        "policy_order": [
+          "fcfs",
+          "edf",
+          "slack"
+        ],
+        "middle_itl_gap_samples": [
+          48413,
+          47412,
+          46144
+        ],
+        "middle_itl_p99_ticks": [
+          1,
+          2,
+          3
+        ],
+        "peak_rss_kib": 27516,
+        "leakage_pair_prefix_and_public_admission": "passed",
+        "fairness_note": "Same-tick ID reversal changes outcomes, tenant gaps remain; aging is not fairness guarantee. Read fairness_probe.json."
       }
     },
     "artifacts": null,
@@ -172,13 +233,17 @@
       },
       "library": {
         "status": "verified_listing",
-        "path": "/AI-ML-Weekly-Projects/Week-43-DeadlineBench"
+        "path": "/AI-ML-Weekly-Projects/Week-43-DeadlineBench",
+        "corrected_candidate": {
+          "status": "verified_listing",
+          "id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+          "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5"
+        }
       }
     },
     "blockers": [
-      "ITL, prediction error and fairness acceptance criteria outstanding; GitHub source publication pending.",
-      "Final release must verify ZIP, README and architecture readback in Drive/Library and full source parity on GitHub; do not create an empty folder or re-upload unchanged restored build.",
-      "Original archive's online policies use true output length for eligibility/reservation and slack ranking; paired-trace test confirms leakage. Fix, retest and republish revised build."
+      "Original build's leakage is corrected in the revised candidate; independent Monday stage should re-extract exact ZIP, rerun tests and verify final manifest, then publish/reconcile destinations.",
+      "Final release needs GitHub source parity and Drive ZIP/README/architecture hash readback. Restored original Drive build is historical; do not overwrite or mislabel as revised. No Week 44 advancement until final release verified."
     ]
   }
 }
