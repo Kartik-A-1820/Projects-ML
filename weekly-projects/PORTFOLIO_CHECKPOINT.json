@@ -136,7 +136,14 @@
         "edf": 0.0634,
         "slack": 0.0465
       },
-      "peak_rss_kib": 100360
+      "peak_rss_kib": 100360,
+      "leakage_regression": {
+        "status": "failed",
+        "scope": "Original partial archived simulator, exact ZIP verified; existing four tests still pass",
+        "admission": "FCFS/EDF/slack accept prompt 8, actual output 2 and reject same offer with actual output 9 at capacity 12, despite unknown future output.",
+        "slack": "Two simultaneous offers prompt 8, deadline 30, fixed request 2 actual length 6, vary request 1 actual length 2 vs 9, capacity 100/budget 1/chunk 1. First-token order switches: (21,14) vs (14,21).",
+        "required": "Separate public offer estimate/bound from latent completion length. Admit, reserve and rank using public information only; define runtime KV growth/preemption and invariant. Run paired traces and report ITL/prediction-error/tenant outcomes."
+      }
     },
     "artifacts": null,
     "publishing": {
@@ -170,7 +177,8 @@
     },
     "blockers": [
       "ITL, prediction error and fairness acceptance criteria outstanding; GitHub source publication pending.",
-      "Final release must verify ZIP, README and architecture readback in Drive/Library and full source parity on GitHub; do not create an empty folder or re-upload unchanged restored build."
+      "Final release must verify ZIP, README and architecture readback in Drive/Library and full source parity on GitHub; do not create an empty folder or re-upload unchanged restored build.",
+      "Original archive's online policies use true output length for eligibility/reservation and slack ranking; paired-trace test confirms leakage. Fix, retest and republish revised build."
     ]
   }
 }
