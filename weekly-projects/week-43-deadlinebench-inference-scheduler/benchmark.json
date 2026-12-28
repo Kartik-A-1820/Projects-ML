@@ -1,0 +1,641 @@
+{
+  "units": "synthetic integer ticks, not measured inference latency",
+  "scenarios": {
+    "0.0": {
+      "prediction_mae_tokens": 0.0,
+      "results": {
+        "fcfs": {
+          "offered": 10000,
+          "admitted": 3732,
+          "statuses": {
+            "completed": 3732,
+            "rejected": 6268
+          },
+          "slo_pass": 936,
+          "goodput": 0.0936,
+          "ttft": {
+            "50": 135,
+            "95": 147,
+            "99": 150
+          },
+          "latency": {
+            "50": 148,
+            "95": 164,
+            "99": 169
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 1
+          },
+          "itl_samples": 48413,
+          "itl_requests": 3732,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 5,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1406,
+              "completed": 1406,
+              "rejected": 1094,
+              "cancelled": 0,
+              "slo_pass": 341,
+              "goodput": 0.1364
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1113,
+              "completed": 1113,
+              "rejected": 1387,
+              "cancelled": 0,
+              "slo_pass": 297,
+              "goodput": 0.1188
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 757,
+              "completed": 757,
+              "rejected": 1743,
+              "cancelled": 0,
+              "slo_pass": 173,
+              "goodput": 0.0692
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 456,
+              "completed": 456,
+              "rejected": 2044,
+              "cancelled": 0,
+              "slo_pass": 125,
+              "goodput": 0.05
+            }
+          },
+          "wall_seconds": 0.6982942809999884,
+          "peak_rss_kib": 27516
+        },
+        "edf": {
+          "offered": 10000,
+          "admitted": 3652,
+          "statuses": {
+            "completed": 3652,
+            "rejected": 6348
+          },
+          "slo_pass": 807,
+          "goodput": 0.0807,
+          "ttft": {
+            "50": 138,
+            "95": 149,
+            "99": 153
+          },
+          "latency": {
+            "50": 151,
+            "95": 166,
+            "99": 172
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 2
+          },
+          "itl_samples": 47412,
+          "itl_requests": 3652,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 8,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1387,
+              "completed": 1387,
+              "rejected": 1113,
+              "cancelled": 0,
+              "slo_pass": 304,
+              "goodput": 0.1216
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1072,
+              "completed": 1072,
+              "rejected": 1428,
+              "cancelled": 0,
+              "slo_pass": 239,
+              "goodput": 0.0956
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 742,
+              "completed": 742,
+              "rejected": 1758,
+              "cancelled": 0,
+              "slo_pass": 164,
+              "goodput": 0.0656
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 451,
+              "completed": 451,
+              "rejected": 2049,
+              "cancelled": 0,
+              "slo_pass": 100,
+              "goodput": 0.04
+            }
+          },
+          "wall_seconds": 0.509948726999994,
+          "peak_rss_kib": 27516
+        },
+        "slack": {
+          "offered": 10000,
+          "admitted": 3572,
+          "statuses": {
+            "completed": 3572,
+            "rejected": 6428
+          },
+          "slo_pass": 689,
+          "goodput": 0.0689,
+          "ttft": {
+            "50": 141,
+            "95": 152,
+            "99": 155
+          },
+          "latency": {
+            "50": 155,
+            "95": 170,
+            "99": 176
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 3
+          },
+          "itl_samples": 46463,
+          "itl_requests": 3572,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 9,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1367,
+              "completed": 1367,
+              "rejected": 1133,
+              "cancelled": 0,
+              "slo_pass": 252,
+              "goodput": 0.1008
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1058,
+              "completed": 1058,
+              "rejected": 1442,
+              "cancelled": 0,
+              "slo_pass": 217,
+              "goodput": 0.0868
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 725,
+              "completed": 725,
+              "rejected": 1775,
+              "cancelled": 0,
+              "slo_pass": 128,
+              "goodput": 0.0512
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 422,
+              "completed": 422,
+              "rejected": 2078,
+              "cancelled": 0,
+              "slo_pass": 92,
+              "goodput": 0.0368
+            }
+          },
+          "wall_seconds": 0.7299306339999987,
+          "peak_rss_kib": 27516
+        }
+      }
+    },
+    "0.5": {
+      "prediction_mae_tokens": 3.0291,
+      "results": {
+        "fcfs": {
+          "offered": 10000,
+          "admitted": 3732,
+          "statuses": {
+            "completed": 3732,
+            "rejected": 6268
+          },
+          "slo_pass": 936,
+          "goodput": 0.0936,
+          "ttft": {
+            "50": 135,
+            "95": 147,
+            "99": 150
+          },
+          "latency": {
+            "50": 148,
+            "95": 164,
+            "99": 169
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 1
+          },
+          "itl_samples": 48413,
+          "itl_requests": 3732,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 5,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1406,
+              "completed": 1406,
+              "rejected": 1094,
+              "cancelled": 0,
+              "slo_pass": 341,
+              "goodput": 0.1364
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1113,
+              "completed": 1113,
+              "rejected": 1387,
+              "cancelled": 0,
+              "slo_pass": 297,
+              "goodput": 0.1188
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 757,
+              "completed": 757,
+              "rejected": 1743,
+              "cancelled": 0,
+              "slo_pass": 173,
+              "goodput": 0.0692
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 456,
+              "completed": 456,
+              "rejected": 2044,
+              "cancelled": 0,
+              "slo_pass": 125,
+              "goodput": 0.05
+            }
+          },
+          "wall_seconds": 0.7374432249999927,
+          "peak_rss_kib": 27516
+        },
+        "edf": {
+          "offered": 10000,
+          "admitted": 3652,
+          "statuses": {
+            "completed": 3652,
+            "rejected": 6348
+          },
+          "slo_pass": 807,
+          "goodput": 0.0807,
+          "ttft": {
+            "50": 138,
+            "95": 149,
+            "99": 153
+          },
+          "latency": {
+            "50": 151,
+            "95": 166,
+            "99": 172
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 2
+          },
+          "itl_samples": 47412,
+          "itl_requests": 3652,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 8,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1387,
+              "completed": 1387,
+              "rejected": 1113,
+              "cancelled": 0,
+              "slo_pass": 304,
+              "goodput": 0.1216
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1072,
+              "completed": 1072,
+              "rejected": 1428,
+              "cancelled": 0,
+              "slo_pass": 239,
+              "goodput": 0.0956
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 742,
+              "completed": 742,
+              "rejected": 1758,
+              "cancelled": 0,
+              "slo_pass": 164,
+              "goodput": 0.0656
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 451,
+              "completed": 451,
+              "rejected": 2049,
+              "cancelled": 0,
+              "slo_pass": 100,
+              "goodput": 0.04
+            }
+          },
+          "wall_seconds": 0.5786215869999864,
+          "peak_rss_kib": 27516
+        },
+        "slack": {
+          "offered": 10000,
+          "admitted": 3541,
+          "statuses": {
+            "completed": 3541,
+            "rejected": 6459
+          },
+          "slo_pass": 668,
+          "goodput": 0.0668,
+          "ttft": {
+            "50": 142,
+            "95": 156,
+            "99": 160
+          },
+          "latency": {
+            "50": 156,
+            "95": 174,
+            "99": 180
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 3
+          },
+          "itl_samples": 46144,
+          "itl_requests": 3541,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 9,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1350,
+              "completed": 1350,
+              "rejected": 1150,
+              "cancelled": 0,
+              "slo_pass": 248,
+              "goodput": 0.0992
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1028,
+              "completed": 1028,
+              "rejected": 1472,
+              "cancelled": 0,
+              "slo_pass": 196,
+              "goodput": 0.0784
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 717,
+              "completed": 717,
+              "rejected": 1783,
+              "cancelled": 0,
+              "slo_pass": 134,
+              "goodput": 0.0536
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 446,
+              "completed": 446,
+              "rejected": 2054,
+              "cancelled": 0,
+              "slo_pass": 90,
+              "goodput": 0.036
+            }
+          },
+          "wall_seconds": 0.7084856210000225,
+          "peak_rss_kib": 27516
+        }
+      }
+    },
+    "1.0": {
+      "prediction_mae_tokens": 5.5641,
+      "results": {
+        "fcfs": {
+          "offered": 10000,
+          "admitted": 3732,
+          "statuses": {
+            "completed": 3732,
+            "rejected": 6268
+          },
+          "slo_pass": 936,
+          "goodput": 0.0936,
+          "ttft": {
+            "50": 135,
+            "95": 147,
+            "99": 150
+          },
+          "latency": {
+            "50": 148,
+            "95": 164,
+            "99": 169
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 1
+          },
+          "itl_samples": 48413,
+          "itl_requests": 3732,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 5,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1406,
+              "completed": 1406,
+              "rejected": 1094,
+              "cancelled": 0,
+              "slo_pass": 341,
+              "goodput": 0.1364
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1113,
+              "completed": 1113,
+              "rejected": 1387,
+              "cancelled": 0,
+              "slo_pass": 297,
+              "goodput": 0.1188
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 757,
+              "completed": 757,
+              "rejected": 1743,
+              "cancelled": 0,
+              "slo_pass": 173,
+              "goodput": 0.0692
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 456,
+              "completed": 456,
+              "rejected": 2044,
+              "cancelled": 0,
+              "slo_pass": 125,
+              "goodput": 0.05
+            }
+          },
+          "wall_seconds": 0.5368702149999933,
+          "peak_rss_kib": 27516
+        },
+        "edf": {
+          "offered": 10000,
+          "admitted": 3652,
+          "statuses": {
+            "completed": 3652,
+            "rejected": 6348
+          },
+          "slo_pass": 807,
+          "goodput": 0.0807,
+          "ttft": {
+            "50": 138,
+            "95": 149,
+            "99": 153
+          },
+          "latency": {
+            "50": 151,
+            "95": 166,
+            "99": 172
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 2
+          },
+          "itl_samples": 47412,
+          "itl_requests": 3652,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 8,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1387,
+              "completed": 1387,
+              "rejected": 1113,
+              "cancelled": 0,
+              "slo_pass": 304,
+              "goodput": 0.1216
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1072,
+              "completed": 1072,
+              "rejected": 1428,
+              "cancelled": 0,
+              "slo_pass": 239,
+              "goodput": 0.0956
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 742,
+              "completed": 742,
+              "rejected": 1758,
+              "cancelled": 0,
+              "slo_pass": 164,
+              "goodput": 0.0656
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 451,
+              "completed": 451,
+              "rejected": 2049,
+              "cancelled": 0,
+              "slo_pass": 100,
+              "goodput": 0.04
+            }
+          },
+          "wall_seconds": 0.8062398719999919,
+          "peak_rss_kib": 27516
+        },
+        "slack": {
+          "offered": 10000,
+          "admitted": 3562,
+          "statuses": {
+            "completed": 3562,
+            "rejected": 6438
+          },
+          "slo_pass": 669,
+          "goodput": 0.0669,
+          "ttft": {
+            "50": 141,
+            "95": 154,
+            "99": 159
+          },
+          "latency": {
+            "50": 155,
+            "95": 172,
+            "99": 179
+          },
+          "itl": {
+            "50": 1,
+            "95": 1,
+            "99": 3
+          },
+          "itl_samples": 45962,
+          "itl_requests": 3562,
+          "peak_kv": 1024,
+          "max_observed_service_gap": 9,
+          "tenants": {
+            "0": {
+              "offered": 2500,
+              "admitted": 1349,
+              "completed": 1349,
+              "rejected": 1151,
+              "cancelled": 0,
+              "slo_pass": 250,
+              "goodput": 0.1
+            },
+            "1": {
+              "offered": 2500,
+              "admitted": 1065,
+              "completed": 1065,
+              "rejected": 1435,
+              "cancelled": 0,
+              "slo_pass": 201,
+              "goodput": 0.0804
+            },
+            "2": {
+              "offered": 2500,
+              "admitted": 734,
+              "completed": 734,
+              "rejected": 1766,
+              "cancelled": 0,
+              "slo_pass": 136,
+              "goodput": 0.0544
+            },
+            "3": {
+              "offered": 2500,
+              "admitted": 414,
+              "completed": 414,
+              "rejected": 2086,
+              "cancelled": 0,
+              "slo_pass": 82,
+              "goodput": 0.0328
+            }
+          },
+          "wall_seconds": 0.5934593979999931,
+          "peak_rss_kib": 27516
+        }
+      }
+    }
+  }
+}
