@@ -1,0 +1,119 @@
+{
+  "fcfs": {
+    "offered": 10000,
+    "statuses": {
+      "completed": 4244,
+      "rejected": 5756
+    },
+    "goodput": 0.15,
+    "ttft": {
+      "50": 127,
+      "95": 142,
+      "99": 147
+    },
+    "latency": {
+      "50": 140,
+      "95": 160,
+      "99": 166
+    },
+    "peak_kv": 1024,
+    "tenants": {
+      "0": {
+        "completed": 1509,
+        "rejected": 991
+      },
+      "1": {
+        "completed": 1233,
+        "rejected": 1267
+      },
+      "2": {
+        "completed": 919,
+        "rejected": 1581
+      },
+      "3": {
+        "completed": 583,
+        "rejected": 1917
+      }
+    },
+    "wall_seconds": 0.22668673800001216,
+    "peak_rss_kib": 100364
+  },
+  "edf": {
+    "offered": 10000,
+    "statuses": {
+      "completed": 4211,
+      "rejected": 5789
+    },
+    "goodput": 0.0634,
+    "ttft": {
+      "50": 120,
+      "95": 192,
+      "99": 205
+    },
+    "latency": {
+      "50": 134,
+      "95": 207,
+      "99": 222
+    },
+    "peak_kv": 1024,
+    "tenants": {
+      "0": {
+        "completed": 1489,
+        "rejected": 1011
+      },
+      "1": {
+        "completed": 1221,
+        "rejected": 1279
+      },
+      "2": {
+        "completed": 924,
+        "rejected": 1576
+      },
+      "3": {
+        "completed": 577,
+        "rejected": 1923
+      }
+    },
+    "wall_seconds": 0.20825132799996027,
+    "peak_rss_kib": 100492
+  },
+  "slack": {
+    "offered": 10000,
+    "statuses": {
+      "completed": 3907,
+      "rejected": 6093
+    },
+    "goodput": 0.0465,
+    "ttft": {
+      "50": 130,
+      "95": 200,
+      "99": 215
+    },
+    "latency": {
+      "50": 145,
+      "95": 216,
+      "99": 230
+    },
+    "peak_kv": 1024,
+    "tenants": {
+      "0": {
+        "completed": 1433,
+        "rejected": 1067
+      },
+      "1": {
+        "completed": 1155,
+        "rejected": 1345
+      },
+      "2": {
+        "completed": 815,
+        "rejected": 1685
+      },
+      "3": {
+        "completed": 504,
+        "rejected": 1996
+      }
+    },
+    "wall_seconds": 0.22827502500001629,
+    "peak_rss_kib": 100492
+  }
+}
