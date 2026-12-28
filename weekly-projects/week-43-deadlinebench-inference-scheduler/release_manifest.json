@@ -1,0 +1,50 @@
+{
+  "project": "Week 43 DeadlineBench corrected candidate",
+  "original_zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+  "files": {
+    "README.md": {
+      "bytes": 3473,
+      "sha256": "903fbced6f6f4a5a2b16c553c06d28d653edf874c372ed1053fae083a26b2335"
+    },
+    "architecture.md": {
+      "bytes": 5383,
+      "sha256": "aff5799b42e7b0806243fb0cbb6cf8132d56e2260752e2d1324d8ba4402b3776"
+    },
+    "benchmark.json": {
+      "bytes": 16508,
+      "sha256": "7153f24c8a0951e415528937bd38de5ea5b9c80d4878536d8e0890f4ee5e3bc8"
+    },
+    "benchmark_original_partial.json": {
+      "bytes": 2058,
+      "sha256": "b7e9161bc2e09bef6e5165c62986739ba8524b7e899e0c5dd60423b94e434f22"
+    },
+    "config.json": {
+      "bytes": 121,
+      "sha256": "88f6a3b5302b8be75c3b8154603b60be506758f74b5c574e4a63dea692a347d3"
+    },
+    "requirements.txt": {
+      "bytes": 56,
+      "sha256": "b4554bf7ddbcde8e2989d1e0f1e4404769ed0d232b1005ecd51a62b8889a3be2"
+    },
+    "sample.json": {
+      "bytes": 1702,
+      "sha256": "d0bb462c749873c2c553db209d6d4ef7ddf902396e99b5edf6bc74756c161673"
+    },
+    "simulator.py": {
+      "bytes": 9989,
+      "sha256": "167f700075b8fe0df137f2907ca27a2410da134514211322178c872867b2ffa3"
+    },
+    "test_simulator.py": {
+      "bytes": 4769,
+      "sha256": "399548ab613605d6ab346e84578fc9b05c3007191768b0c9f92dcc3abea1cf09"
+    },
+    "fairness_probe.py": {
+      "bytes": 1132,
+      "sha256": "4a0669cdba0d1804e10f069615ecd76e961329fb2c663d697ad4ce36bf29a634"
+    },
+    "fairness_probe.json": {
+      "bytes": 2417,
+      "sha256": "ce03fd9d45d20633f9ecf21a45be8f72a7b365e761be72c73e5317f3035ef5b7"
+    }
+  }
+}
