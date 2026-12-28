@@ -85,7 +85,7 @@
     "stages": {
       "research": "complete",
       "development": "complete",
-      "verification": "partial",
+      "verification": "complete",
       "delivery": "pending"
     },
     "research": {
@@ -125,7 +125,7 @@
       ]
     },
     "implementation": {
-      "status": "corrected_candidate",
+      "status": "verified_release_candidate",
       "date": "2026-12-27",
       "candidate_library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
       "filename": "Week-43-DeadlineBench-Revised.zip",
@@ -204,46 +204,124 @@
         "peak_rss_kib": 27516,
         "leakage_pair_prefix_and_public_admission": "passed",
         "fairness_note": "Same-tick ID reversal changes outcomes, tenant gaps remain; aging is not fairness guarantee. Read fairness_probe.json."
+      },
+      "independent_monday": {
+        "date": "2026-12-28",
+        "source": "fresh authorized Library download",
+        "zip_sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+        "tests_passed": 10,
+        "archive_members": 12,
+        "crc_manifest": "passed",
+        "sample_cli": "passed",
+        "benchmark_replay": "nine results match excluding runtime/RSS",
+        "fairness_replay": "exact match",
+        "source_parity": "12/12 GitHub UTF-8 source files matched; Drive hashes for ZIP+README+architecture+manifest matched"
       }
     },
-    "artifacts": null,
-    "publishing": {
-      "github": {
-        "status": "pending"
+    "artifacts": {
+      "zip": {
+        "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+        "filename": "Week-43-DeadlineBench-Revised.zip",
+        "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+        "size_bytes": 14562
       },
-      "drive": {
-        "status": "verified_restored_build",
-        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
-        "verified_at_utc": "2026-12-27T03:38:00Z",
-        "method": "Drive SHA-256 metadata matched original Library ZIP and both extracted Markdown docs; source archive CRC passed",
-        "zip_id": "1Hk94Et_bU1_7g40mNmmDNedkMjwH0oCf",
-        "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
-        "zip_size_bytes": 4778,
-        "documents": {
-          "README.md": {
-            "id": "1B6au3GaIkaBpMiXWqamgTrai1GdV6jpU",
-            "sha256": "6a67224cd012d34e7f418b2bd5376d58063c76bab2f8b822912766ac12e9178b"
-          },
-          "architecture.md": {
-            "id": "1_2M4BWc_5FJ-j1GS-NuC-eqVS7ewGvVM",
-            "sha256": "4cc5a86e3df5eb516998ebe6d6e7fdba4071ad218904b3207725b51d7ff6dd73"
-          }
+      "github_path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
+      "drive_folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+      "drive_revised_files": {
+        "Week-43-DeadlineBench-Revised.zip": {
+          "id": "15Kj7YArsOYeKx9cz5AEbEPFYup-rNgBX",
+          "title": "Week-43-DeadlineBench-Revised.zip",
+          "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+          "size_bytes": 14562
         },
-        "scope": "Original partial Week 43 build only; reverify any revised release. Engineering and GitHub delivery remain pending."
-      },
-      "library": {
-        "status": "verified_listing",
-        "path": "/AI-ML-Weekly-Projects/Week-43-DeadlineBench",
-        "corrected_candidate": {
-          "status": "verified_listing",
-          "id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
-          "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5"
+        "README.md": {
+          "id": "1wVNlahrsGEj4aLDDZ52jhc24R3KpxNbz",
+          "title": "README-Revised.md",
+          "sha256": "903fbced6f6f4a5a2b16c553c06d28d653edf874c372ed1053fae083a26b2335",
+          "size_bytes": 3473
+        },
+        "architecture.md": {
+          "id": "1o3SH_rQJG3MF9uxARmWCEoJR05eFrHgo",
+          "title": "architecture-Revised.md",
+          "sha256": "aff5799b42e7b0806243fb0cbb6cf8132d56e2260752e2d1324d8ba4402b3776",
+          "size_bytes": 5383
+        },
+        "release_manifest.json": {
+          "id": "1TRRRejCloh-dG_RJT9V2NHhuIysm11T7",
+          "title": "release_manifest-Revised.json",
+          "sha256": "85db43e6361c4801beb5a0599ca64ff181a6cec356f5a06f7a2968040d0d64e8",
+          "size_bytes": 1672
         }
       }
     },
+    "publishing": {
+      "github": {
+        "status": "verified",
+        "path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
+        "source_commit": "8d046b46c001460dafe70235ccbbaa6a24185209",
+        "method": "all 12 source files read back exact against freshly extracted archive"
+      },
+      "drive": {
+        "status": "verified",
+        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+        "original_restored_build": {
+          "status": "verified_restored_build",
+          "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+          "verified_at_utc": "2026-12-27T03:38:00Z",
+          "method": "Drive SHA-256 metadata matched original Library ZIP and both extracted Markdown docs; source archive CRC passed",
+          "zip_id": "1Hk94Et_bU1_7g40mNmmDNedkMjwH0oCf",
+          "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+          "zip_size_bytes": 4778,
+          "documents": {
+            "README.md": {
+              "id": "1B6au3GaIkaBpMiXWqamgTrai1GdV6jpU",
+              "sha256": "6a67224cd012d34e7f418b2bd5376d58063c76bab2f8b822912766ac12e9178b"
+            },
+            "architecture.md": {
+              "id": "1_2M4BWc_5FJ-j1GS-NuC-eqVS7ewGvVM",
+              "sha256": "4cc5a86e3df5eb516998ebe6d6e7fdba4071ad218904b3207725b51d7ff6dd73"
+            }
+          },
+          "scope": "Original partial Week 43 build only; reverify any revised release. Engineering and GitHub delivery remain pending."
+        },
+        "revised": {
+          "Week-43-DeadlineBench-Revised.zip": {
+            "id": "15Kj7YArsOYeKx9cz5AEbEPFYup-rNgBX",
+            "title": "Week-43-DeadlineBench-Revised.zip",
+            "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+            "size_bytes": 14562
+          },
+          "README.md": {
+            "id": "1wVNlahrsGEj4aLDDZ52jhc24R3KpxNbz",
+            "title": "README-Revised.md",
+            "sha256": "903fbced6f6f4a5a2b16c553c06d28d653edf874c372ed1053fae083a26b2335",
+            "size_bytes": 3473
+          },
+          "architecture.md": {
+            "id": "1o3SH_rQJG3MF9uxARmWCEoJR05eFrHgo",
+            "title": "architecture-Revised.md",
+            "sha256": "aff5799b42e7b0806243fb0cbb6cf8132d56e2260752e2d1324d8ba4402b3776",
+            "size_bytes": 5383
+          },
+          "release_manifest.json": {
+            "id": "1TRRRejCloh-dG_RJT9V2NHhuIysm11T7",
+            "title": "release_manifest-Revised.json",
+            "sha256": "85db43e6361c4801beb5a0599ca64ff181a6cec356f5a06f7a2968040d0d64e8",
+            "size_bytes": 1672
+          }
+        },
+        "method": "Drive SHA-256 of ZIP, README, architecture, manifest matched extracted release; original unchanged"
+      },
+      "library": {
+        "status": "verified",
+        "path": "/Week-43-DeadlineBench-Revised.zip",
+        "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+        "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+        "method": "fresh materialized archive, CRC/manifest and executable tests"
+      }
+    },
     "blockers": [
-      "Original build's leakage is corrected in the revised candidate; independent Monday stage should re-extract exact ZIP, rerun tests and verify final manifest, then publish/reconcile destinations.",
-      "Final release needs GitHub source parity and Drive ZIP/README/architecture hash readback. Restored original Drive build is historical; do not overwrite or mislabel as revised. No Week 44 advancement until final release verified."
+      "Tuesday 29 December 09:00 IST delivery in existing project conversation is pending. All verified files already published; do not re-upload or rebuild. Advance only after confirmed delivery."
     ]
   }
 }
