@@ -1,0 +1,106 @@
+[
+  {
+    "offer": {
+      "id": 0,
+      "arrival": 0,
+      "prompt": 48,
+      "estimate": 10,
+      "max_output": 24,
+      "deadline": 46,
+      "tenant": 0
+    },
+    "actual_output": 7,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 1,
+      "arrival": 0,
+      "prompt": 55,
+      "estimate": 11,
+      "max_output": 24,
+      "deadline": 102,
+      "tenant": 1
+    },
+    "actual_output": 12,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 2,
+      "arrival": 0,
+      "prompt": 22,
+      "estimate": 4,
+      "max_output": 24,
+      "deadline": 66,
+      "tenant": 2
+    },
+    "actual_output": 8,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 3,
+      "arrival": 0,
+      "prompt": 51,
+      "estimate": 19,
+      "max_output": 24,
+      "deadline": 62,
+      "tenant": 3
+    },
+    "actual_output": 21,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 4,
+      "arrival": 0,
+      "prompt": 45,
+      "estimate": 14,
+      "max_output": 24,
+      "deadline": 48,
+      "tenant": 0
+    },
+    "actual_output": 17,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 5,
+      "arrival": 0,
+      "prompt": 9,
+      "estimate": 4,
+      "max_output": 24,
+      "deadline": 95,
+      "tenant": 1
+    },
+    "actual_output": 6,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 6,
+      "arrival": 0,
+      "prompt": 22,
+      "estimate": 20,
+      "max_output": 24,
+      "deadline": 46,
+      "tenant": 2
+    },
+    "actual_output": 20,
+    "cancel": 0
+  },
+  {
+    "offer": {
+      "id": 7,
+      "arrival": 0,
+      "prompt": 43,
+      "estimate": 13,
+      "max_output": 24,
+      "deadline": 179,
+      "tenant": 3
+    },
+    "actual_output": 10,
+    "cancel": 0
+  }
+]
