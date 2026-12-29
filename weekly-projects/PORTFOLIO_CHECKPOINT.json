@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_completed_week": 42,
-  "current_week": 43,
+  "last_completed_week": 43,
+  "current_week": 44,
   "release_history": {
     "41": {
       "project_name": "FeatureReplay",
@@ -75,216 +75,158 @@
         }
       },
       "blockers": []
-    }
-  },
-  "current": {
-    "week": 43,
-    "project_name": "DeadlineBench",
-    "project_slug": "deadlinebench-inference-scheduler",
-    "status": "in_progress",
-    "stages": {
-      "research": "complete",
-      "development": "complete",
-      "verification": "complete",
-      "delivery": "pending"
     },
-    "research": {
-      "date": "2026-12-20",
-      "experience_months": 45,
-      "scope": "CPU-only deterministic discrete-event simulator of single-engine LLM inference scheduling under bursty multi-tenant traffic. Compare FCFS, EDF and slack-aware admission with bounded fairness; model chunked prefill, decode steps, finite KV token capacity, cancellation and overload. No model routing, model execution or GPU performance claims.",
-      "citations": [
-        {
-          "url": "https://arxiv.org/abs/2610.14255",
-          "date": "2026-10-09",
-          "finding": "BLIS demonstrates CPU-only inference simulation for planning; motivates simulator approach, not claimed fidelity."
-        },
-        {
-          "url": "https://arxiv.org/abs/2609.07883",
-          "date": "2026-09-07",
-          "finding": "Adaptive prefill chunking targets decode deadlines."
-        },
-        {
-          "url": "https://proceedings.mlr.press/v306/li26n.html",
-          "date": "2026",
-          "finding": "Tail-aware scheduling addresses variability and prediction fragility."
-        },
-        {
-          "url": "https://docs.vllm.ai/en/latest/design/arch_overview/",
-          "accessed": "2026-12-20",
-          "finding": "Token-budget scheduling and KV preemption provide production integration context."
-        }
-      ],
-      "novelty": "Week20 ModelRouter selects models/endpoints; Week22 LLMCache focuses reuse; Week33 StreamVoice focuses streaming audio; Week37 ContractTrace agent transactions; Week29 DriftWatch and discarded StreamGuard focus drift/promotion; Week41 FeatureReplay temporal features; Week42 SplitGuard dataset integrity. This project focuses single-engine scheduling and admission, not these scopes. Historical missing projects and weeks 38–40 not fully documented; novelty limited to available inventory and ledger. Compared Week42 ledger commit to main: only checkpoint changed.",
-      "acceptance": [
-        "Python 3.11+ standard library, CPU only, target Ryzen 7 4800/16GB, no paid API; peak RSS target <2GB.",
-        "Deterministic seeded workloads, >=10000 requests, identical trace across policies; include burst, mixed lengths, overload and prediction error.",
-        "Independent small hand-calculated scheduling oracle; assert token/KV capacity, no execution before arrival, no double completion, cancellation releases capacity, terminal accounting.",
-        "Report TTFT and inter-token p50/p95/p99, end-to-end latency, SLO-goodput over all offered requests, rejection and per-tenant outcomes; no hiding rejected requests.",
-        "Measure wall runtime and peak RSS, compare FCFS/EDF/slack policies without requiring artificial wins; distinguish simulated latency from measured runtime.",
-        "Runnable CLI, config, sample trace, tests, benchmark, README, architecture ADRs and production scaling, resume bullet, ZIP and verified destinations."
-      ]
-    },
-    "implementation": {
-      "status": "verified_release_candidate",
-      "date": "2026-12-27",
-      "candidate_library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
-      "filename": "Week-43-DeadlineBench-Revised.zip",
-      "bytes": 14562,
-      "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
-      "source_files": 12,
-      "summary": "Public Offer separates estimate and max output from private completion length; conservative reservation from public max; age-aware admission/service; ITL and tenant outcomes; paired prediction error and fairness probe. Original historical artifact remains unchanged."
-    },
-    "verification": {
-      "date": "2026-12-22",
-      "tests_passed": 4,
-      "archive_files": 8,
-      "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
-      "requests_per_policy": 10000,
-      "goodput": {
-        "fcfs": 0.15,
-        "edf": 0.0634,
-        "slack": 0.0465
+    "43": {
+      "week": 43,
+      "project_name": "DeadlineBench",
+      "project_slug": "deadlinebench-inference-scheduler",
+      "status": "delivered",
+      "stages": {
+        "research": "complete",
+        "development": "complete",
+        "verification": "complete",
+        "delivery": "complete"
       },
-      "peak_rss_kib": 100360,
-      "leakage_regression": {
-        "status": "failed",
-        "scope": "Original partial archived simulator, exact ZIP verified; existing four tests still pass",
-        "admission": "FCFS/EDF/slack accept prompt 8, actual output 2 and reject same offer with actual output 9 at capacity 12, despite unknown future output.",
-        "slack": "Two simultaneous offers prompt 8, deadline 30, fixed request 2 actual length 6, vary request 1 actual length 2 vs 9, capacity 100/budget 1/chunk 1. First-token order switches: (21,14) vs (14,21).",
-        "required": "Separate public offer estimate/bound from latent completion length. Admit, reserve and rank using public information only; define runtime KV growth/preemption and invariant. Run paired traces and report ITL/prediction-error/tenant outcomes."
-      },
-      "corrected_candidate": {
-        "date": "2026-12-27",
-        "fresh_zip_tests_passed": 10,
-        "crc_and_manifest": "passed",
-        "fresh_extracted_benchmark_replay": "exact excluding runtime/RSS",
-        "sample_cli": "passed",
-        "offered_per_policy_per_scenario": 10000,
-        "scenarios": [
+      "research": {
+        "date": "2026-12-20",
+        "experience_months": 45,
+        "scope": "CPU-only deterministic discrete-event simulator of single-engine LLM inference scheduling under bursty multi-tenant traffic. Compare FCFS, EDF and slack-aware admission with bounded fairness; model chunked prefill, decode steps, finite KV token capacity, cancellation and overload. No model routing, model execution or GPU performance claims.",
+        "citations": [
           {
-            "mae_tokens": 0,
-            "slo_pass": [
-              936,
-              807,
-              689
-            ]
+            "url": "https://arxiv.org/abs/2610.14255",
+            "date": "2026-10-09",
+            "finding": "BLIS demonstrates CPU-only inference simulation for planning; motivates simulator approach, not claimed fidelity."
           },
           {
-            "mae_tokens": 3.029,
-            "slo_pass": [
-              936,
-              807,
-              668
-            ]
+            "url": "https://arxiv.org/abs/2609.07883",
+            "date": "2026-09-07",
+            "finding": "Adaptive prefill chunking targets decode deadlines."
           },
           {
-            "mae_tokens": 5.564,
-            "slo_pass": [
-              936,
-              807,
-              669
-            ]
+            "url": "https://proceedings.mlr.press/v306/li26n.html",
+            "date": "2026",
+            "finding": "Tail-aware scheduling addresses variability and prediction fragility."
+          },
+          {
+            "url": "https://docs.vllm.ai/en/latest/design/arch_overview/",
+            "accessed": "2026-12-20",
+            "finding": "Token-budget scheduling and KV preemption provide production integration context."
           }
         ],
-        "policy_order": [
-          "fcfs",
-          "edf",
-          "slack"
-        ],
-        "middle_itl_gap_samples": [
-          48413,
-          47412,
-          46144
-        ],
-        "middle_itl_p99_ticks": [
-          1,
-          2,
-          3
-        ],
-        "peak_rss_kib": 27516,
-        "leakage_pair_prefix_and_public_admission": "passed",
-        "fairness_note": "Same-tick ID reversal changes outcomes, tenant gaps remain; aging is not fairness guarantee. Read fairness_probe.json."
+        "novelty": "Week20 ModelRouter selects models/endpoints; Week22 LLMCache focuses reuse; Week33 StreamVoice focuses streaming audio; Week37 ContractTrace agent transactions; Week29 DriftWatch and discarded StreamGuard focus drift/promotion; Week41 FeatureReplay temporal features; Week42 SplitGuard dataset integrity. This project focuses single-engine scheduling and admission, not these scopes. Historical missing projects and weeks 38–40 not fully documented; novelty limited to available inventory and ledger. Compared Week42 ledger commit to main: only checkpoint changed.",
+        "acceptance": [
+          "Python 3.11+ standard library, CPU only, target Ryzen 7 4800/16GB, no paid API; peak RSS target <2GB.",
+          "Deterministic seeded workloads, >=10000 requests, identical trace across policies; include burst, mixed lengths, overload and prediction error.",
+          "Independent small hand-calculated scheduling oracle; assert token/KV capacity, no execution before arrival, no double completion, cancellation releases capacity, terminal accounting.",
+          "Report TTFT and inter-token p50/p95/p99, end-to-end latency, SLO-goodput over all offered requests, rejection and per-tenant outcomes; no hiding rejected requests.",
+          "Measure wall runtime and peak RSS, compare FCFS/EDF/slack policies without requiring artificial wins; distinguish simulated latency from measured runtime.",
+          "Runnable CLI, config, sample trace, tests, benchmark, README, architecture ADRs and production scaling, resume bullet, ZIP and verified destinations."
+        ]
       },
-      "independent_monday": {
-        "date": "2026-12-28",
-        "source": "fresh authorized Library download",
-        "zip_sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
-        "tests_passed": 10,
-        "archive_members": 12,
-        "crc_manifest": "passed",
-        "sample_cli": "passed",
-        "benchmark_replay": "nine results match excluding runtime/RSS",
-        "fairness_replay": "exact match",
-        "source_parity": "12/12 GitHub UTF-8 source files matched; Drive hashes for ZIP+README+architecture+manifest matched"
-      }
-    },
-    "artifacts": {
-      "zip": {
-        "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+      "implementation": {
+        "status": "verified_release_candidate",
+        "date": "2026-12-27",
+        "candidate_library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
         "filename": "Week-43-DeadlineBench-Revised.zip",
+        "bytes": 14562,
         "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
-        "size_bytes": 14562
+        "source_files": 12,
+        "summary": "Public Offer separates estimate and max output from private completion length; conservative reservation from public max; age-aware admission/service; ITL and tenant outcomes; paired prediction error and fairness probe. Original historical artifact remains unchanged."
       },
-      "github_path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
-      "drive_folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
-      "drive_revised_files": {
-        "Week-43-DeadlineBench-Revised.zip": {
-          "id": "15Kj7YArsOYeKx9cz5AEbEPFYup-rNgBX",
-          "title": "Week-43-DeadlineBench-Revised.zip",
+      "verification": {
+        "date": "2026-12-22",
+        "tests_passed": 4,
+        "archive_files": 8,
+        "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+        "requests_per_policy": 10000,
+        "goodput": {
+          "fcfs": 0.15,
+          "edf": 0.0634,
+          "slack": 0.0465
+        },
+        "peak_rss_kib": 100360,
+        "leakage_regression": {
+          "status": "failed",
+          "scope": "Original partial archived simulator, exact ZIP verified; existing four tests still pass",
+          "admission": "FCFS/EDF/slack accept prompt 8, actual output 2 and reject same offer with actual output 9 at capacity 12, despite unknown future output.",
+          "slack": "Two simultaneous offers prompt 8, deadline 30, fixed request 2 actual length 6, vary request 1 actual length 2 vs 9, capacity 100/budget 1/chunk 1. First-token order switches: (21,14) vs (14,21).",
+          "required": "Separate public offer estimate/bound from latent completion length. Admit, reserve and rank using public information only; define runtime KV growth/preemption and invariant. Run paired traces and report ITL/prediction-error/tenant outcomes."
+        },
+        "corrected_candidate": {
+          "date": "2026-12-27",
+          "fresh_zip_tests_passed": 10,
+          "crc_and_manifest": "passed",
+          "fresh_extracted_benchmark_replay": "exact excluding runtime/RSS",
+          "sample_cli": "passed",
+          "offered_per_policy_per_scenario": 10000,
+          "scenarios": [
+            {
+              "mae_tokens": 0,
+              "slo_pass": [
+                936,
+                807,
+                689
+              ]
+            },
+            {
+              "mae_tokens": 3.029,
+              "slo_pass": [
+                936,
+                807,
+                668
+              ]
+            },
+            {
+              "mae_tokens": 5.564,
+              "slo_pass": [
+                936,
+                807,
+                669
+              ]
+            }
+          ],
+          "policy_order": [
+            "fcfs",
+            "edf",
+            "slack"
+          ],
+          "middle_itl_gap_samples": [
+            48413,
+            47412,
+            46144
+          ],
+          "middle_itl_p99_ticks": [
+            1,
+            2,
+            3
+          ],
+          "peak_rss_kib": 27516,
+          "leakage_pair_prefix_and_public_admission": "passed",
+          "fairness_note": "Same-tick ID reversal changes outcomes, tenant gaps remain; aging is not fairness guarantee. Read fairness_probe.json."
+        },
+        "independent_monday": {
+          "date": "2026-12-28",
+          "source": "fresh authorized Library download",
+          "zip_sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+          "tests_passed": 10,
+          "archive_members": 12,
+          "crc_manifest": "passed",
+          "sample_cli": "passed",
+          "benchmark_replay": "nine results match excluding runtime/RSS",
+          "fairness_replay": "exact match",
+          "source_parity": "12/12 GitHub UTF-8 source files matched; Drive hashes for ZIP+README+architecture+manifest matched"
+        }
+      },
+      "artifacts": {
+        "zip": {
+          "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+          "filename": "Week-43-DeadlineBench-Revised.zip",
           "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
           "size_bytes": 14562
         },
-        "README.md": {
-          "id": "1wVNlahrsGEj4aLDDZ52jhc24R3KpxNbz",
-          "title": "README-Revised.md",
-          "sha256": "903fbced6f6f4a5a2b16c553c06d28d653edf874c372ed1053fae083a26b2335",
-          "size_bytes": 3473
-        },
-        "architecture.md": {
-          "id": "1o3SH_rQJG3MF9uxARmWCEoJR05eFrHgo",
-          "title": "architecture-Revised.md",
-          "sha256": "aff5799b42e7b0806243fb0cbb6cf8132d56e2260752e2d1324d8ba4402b3776",
-          "size_bytes": 5383
-        },
-        "release_manifest.json": {
-          "id": "1TRRRejCloh-dG_RJT9V2NHhuIysm11T7",
-          "title": "release_manifest-Revised.json",
-          "sha256": "85db43e6361c4801beb5a0599ca64ff181a6cec356f5a06f7a2968040d0d64e8",
-          "size_bytes": 1672
-        }
-      }
-    },
-    "publishing": {
-      "github": {
-        "status": "verified",
-        "path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
-        "source_commit": "8d046b46c001460dafe70235ccbbaa6a24185209",
-        "method": "all 12 source files read back exact against freshly extracted archive"
-      },
-      "drive": {
-        "status": "verified",
-        "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
-        "original_restored_build": {
-          "status": "verified_restored_build",
-          "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
-          "verified_at_utc": "2026-12-27T03:38:00Z",
-          "method": "Drive SHA-256 metadata matched original Library ZIP and both extracted Markdown docs; source archive CRC passed",
-          "zip_id": "1Hk94Et_bU1_7g40mNmmDNedkMjwH0oCf",
-          "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
-          "zip_size_bytes": 4778,
-          "documents": {
-            "README.md": {
-              "id": "1B6au3GaIkaBpMiXWqamgTrai1GdV6jpU",
-              "sha256": "6a67224cd012d34e7f418b2bd5376d58063c76bab2f8b822912766ac12e9178b"
-            },
-            "architecture.md": {
-              "id": "1_2M4BWc_5FJ-j1GS-NuC-eqVS7ewGvVM",
-              "sha256": "4cc5a86e3df5eb516998ebe6d6e7fdba4071ad218904b3207725b51d7ff6dd73"
-            }
-          },
-          "scope": "Original partial Week 43 build only; reverify any revised release. Engineering and GitHub delivery remain pending."
-        },
-        "revised": {
+        "github_path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
+        "drive_folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+        "drive_revised_files": {
           "Week-43-DeadlineBench-Revised.zip": {
             "id": "15Kj7YArsOYeKx9cz5AEbEPFYup-rNgBX",
             "title": "Week-43-DeadlineBench-Revised.zip",
@@ -309,19 +251,114 @@
             "sha256": "85db43e6361c4801beb5a0599ca64ff181a6cec356f5a06f7a2968040d0d64e8",
             "size_bytes": 1672
           }
+        }
+      },
+      "publishing": {
+        "github": {
+          "status": "verified",
+          "path": "weekly-projects/week-43-deadlinebench-inference-scheduler",
+          "source_commit": "8d046b46c001460dafe70235ccbbaa6a24185209",
+          "method": "all 12 source files read back exact against freshly extracted archive"
         },
-        "method": "Drive SHA-256 of ZIP, README, architecture, manifest matched extracted release; original unchanged"
+        "drive": {
+          "status": "verified",
+          "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+          "original_restored_build": {
+            "status": "verified_restored_build",
+            "folder_id": "1kpbSILFathqKkWjB7fyDzrL2NoM0FeeW",
+            "verified_at_utc": "2026-12-27T03:38:00Z",
+            "method": "Drive SHA-256 metadata matched original Library ZIP and both extracted Markdown docs; source archive CRC passed",
+            "zip_id": "1Hk94Et_bU1_7g40mNmmDNedkMjwH0oCf",
+            "zip_sha256": "8c0be812524807c9c492015c035c8b50e6827af262c8fff4090fd2b41c05a4e3",
+            "zip_size_bytes": 4778,
+            "documents": {
+              "README.md": {
+                "id": "1B6au3GaIkaBpMiXWqamgTrai1GdV6jpU",
+                "sha256": "6a67224cd012d34e7f418b2bd5376d58063c76bab2f8b822912766ac12e9178b"
+              },
+              "architecture.md": {
+                "id": "1_2M4BWc_5FJ-j1GS-NuC-eqVS7ewGvVM",
+                "sha256": "4cc5a86e3df5eb516998ebe6d6e7fdba4071ad218904b3207725b51d7ff6dd73"
+              }
+            },
+            "scope": "Original partial Week 43 build only; reverify any revised release. Engineering and GitHub delivery remain pending."
+          },
+          "revised": {
+            "Week-43-DeadlineBench-Revised.zip": {
+              "id": "15Kj7YArsOYeKx9cz5AEbEPFYup-rNgBX",
+              "title": "Week-43-DeadlineBench-Revised.zip",
+              "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+              "size_bytes": 14562
+            },
+            "README.md": {
+              "id": "1wVNlahrsGEj4aLDDZ52jhc24R3KpxNbz",
+              "title": "README-Revised.md",
+              "sha256": "903fbced6f6f4a5a2b16c553c06d28d653edf874c372ed1053fae083a26b2335",
+              "size_bytes": 3473
+            },
+            "architecture.md": {
+              "id": "1o3SH_rQJG3MF9uxARmWCEoJR05eFrHgo",
+              "title": "architecture-Revised.md",
+              "sha256": "aff5799b42e7b0806243fb0cbb6cf8132d56e2260752e2d1324d8ba4402b3776",
+              "size_bytes": 5383
+            },
+            "release_manifest.json": {
+              "id": "1TRRRejCloh-dG_RJT9V2NHhuIysm11T7",
+              "title": "release_manifest-Revised.json",
+              "sha256": "85db43e6361c4801beb5a0599ca64ff181a6cec356f5a06f7a2968040d0d64e8",
+              "size_bytes": 1672
+            }
+          },
+          "method": "Drive SHA-256 of ZIP, README, architecture, manifest matched extracted release; original unchanged"
+        },
+        "library": {
+          "status": "verified",
+          "path": "/Week-43-DeadlineBench-Revised.zip",
+          "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
+          "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
+          "method": "fresh materialized archive, CRC/manifest and executable tests"
+        }
+      },
+      "blockers": [],
+      "completed_at_utc": "2026-12-29T03:35:23.654702Z",
+      "delivery": {
+        "status": "verified_visible_release",
+        "run_id": "0632ad1b-c130-832f-84cb-a5f9eb67782f",
+        "message_url": "https://chatgpt.com/c/6b332a7c-27b8-83e8-99ce-b570d97d374e?messageId=82280078-896b-4fea-a4e2-4ad39af07b7b",
+        "method": "Completed scheduled result and assistant message independently read back; corrected archive SHA-256 and source/Drive links included. All destinations independently checked on December 28.",
+        "limitations": [
+          "Full inline source rendering was not completed; verified complete source accessible via GitHub and archive.",
+          "No claim of target-machine/GPU throughput or formal tenant fairness."
+        ]
+      }
+    }
+  },
+  "current": {
+    "week": 44,
+    "project_name": null,
+    "project_slug": null,
+    "status": "pending",
+    "stages": {
+      "research": "pending",
+      "development": "pending",
+      "verification": "pending",
+      "delivery": "pending"
+    },
+    "research": null,
+    "implementation": null,
+    "verification": null,
+    "artifacts": null,
+    "publishing": {
+      "github": {
+        "status": "pending"
+      },
+      "drive": {
+        "status": "pending"
       },
       "library": {
-        "status": "verified",
-        "path": "/Week-43-DeadlineBench-Revised.zip",
-        "library_file_id": "libfile_127ace49b4bc8191a53df2e7c1deb0bc",
-        "sha256": "2246f6245e9b0eb4ee477ebfff01be6047b6c8efe56ca69d6e9559040b5b69b5",
-        "method": "fresh materialized archive, CRC/manifest and executable tests"
+        "status": "pending"
       }
     },
-    "blockers": [
-      "Tuesday 29 December 09:00 IST delivery in existing project conversation is pending. All verified files already published; do not re-upload or rebuild. Advance only after confirmed delivery."
-    ]
+    "blockers": []
   }
 }
